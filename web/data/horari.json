@@ -1,0 +1,42 @@
+{
+  "inici": {
+    "data": "2027-01-13",
+    "hora": "20:00"
+  },
+  "horari": {
+    "dilluns": [
+      {
+        "hora": "18:00",
+        "nom": "💥 Thai"
+      }
+    ],
+    "dimarts": [
+      {
+        "hora": "18:00",
+        "nom": "🥋 Calistenia i Ninjutsu"
+      }
+    ],
+    "dimecres": [
+      {
+        "hora": "20:00",
+        "nom": "🥊 Boxa"
+      }
+    ],
+    "dijous": [
+      {
+        "hora": "19:30",
+        "nom": "💥 Thai"
+      }
+    ],
+    "divendres": [
+      {
+        "hora": "17:00",
+        "nom": "✊ No Mixte"
+      },
+      {
+        "hora": "19:00",
+        "nom": "🏋️‍♂️ Entrenament Lliure"
+      }
+    ]
+  }
+}

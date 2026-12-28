@@ -10,7 +10,8 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: '0 23 * * *'
+    # Only refreshes the holidays: the next assembly is calculated on the browser
+    - cron: '0 3 * * 1'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -34,16 +35,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: '3.10'
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirments.txt
-      - name: Run script
-        run: python image_create.py
+      - name: Update holidays
+        # If the city council site is down, publish with the holidays saved on the repo
+        continue-on-error: true
+        run: node scripts/festius.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assemblees · Gimnàs La Cinètika</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./estil.css">
+</head>
+<body>
+  <header><a class="marca" href="./">Gimnàs La Cinètika</a><nav><a href="./" aria-current=page>Calendari</a><a href="./proxima/">Pròxima</a><a href="./generador/">Generador</a></nav></header>
+  <main>
+    <h1>Pròxima assemblea</h1>
+    <div id="proxima"></div>
+    <h2>Les següents</h2>
+    <div id="llista"></div>
+    <h2>Horari que es fa servir</h2>
+    <div id="setmana"></div>
+    <p class="nota">Les assemblees són cada dues setmanes i un dia, i van rotant entre aquests horaris.
+      <a href="generador/">Prova un horari nou</a>.</p>
+  </main>
+  <script type="module">
+    import { araBarcelona, properes, valida } from './js/horaris.js';
+    import { avisFestius, carrega, carregaFestius, errorNode, llista, setmana, targeta } from './js/ui.js';
+    const posa = (id, ...nodes) => document.getElementById(id).replaceChildren(...nodes.filter(Boolean));
+    try {
+      const [config, festius] = await Promise.all([carrega('horari').then(valida), carregaFestius()]);
+      const ara = araBarcelona();
+      const [proxima, ...altres] = properes(config, ara, 25);
+      posa('proxima', targeta(proxima, ara.data, festius));
+      posa('llista', avisFestius(altres, festius), llista(altres, festius));
+      posa('setmana', setmana(config.horari));
+    } catch (e) {
+      posa('proxima', errorNode(e));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root { color-scheme: dark; --tinta: #f5f2e6; --paper: #0d0d0d; --clar: #1c1c1a; --accent: #ffd600; --gris: #b3afa2; --ratlla: #3a3932; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--tinta); font: 17px/1.5 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: .25rem 2rem; align-items: center; justify-content: space-between; padding: .75rem 1.25rem; border-bottom: 3px solid var(--accent); }
+header a { color: var(--tinta); text-decoration: none; }
+header .marca { color: var(--accent); font-weight: 800; }
+nav { display: flex; gap: 1.25rem; }
+nav a { padding: .35rem 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a[aria-current] { border-color: var(--accent); }
+main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+h1 { margin: .5rem 0 1rem; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; }
+h2 { margin: 2rem 0 .75rem; font-size: 1.25rem; }
+a { color: var(--accent); }
+.nota { color: var(--gris); font-size: .95rem; }
+.targeta { padding: clamp(1.25rem, 5vw, 2.5rem); background: var(--accent); color: var(--paper); }
+.targeta p { margin: 0; }
+.targeta .quan { font-size: clamp(1.7rem, 6.5vw, 3.4rem); font-weight: 800; line-height: 1.1; margin: .25rem 0 .5rem; }
+.targeta .quan::first-letter { text-transform: uppercase; }
+.targeta .hora { font-size: clamp(1.5rem, 5vw, 2.4rem); font-weight: 700; }
+.targeta .classe { font-size: 1.2rem; }
+.festiu { display: inline-block; padding: .1rem .5rem; background: var(--accent); color: var(--paper); font-size: .9rem; font-weight: 600; }
+.targeta .festiu { margin-top: 1rem; background: var(--paper); color: var(--accent); }
+.llista { list-style: none; margin: 0; padding: 0; }
+.llista li { display: grid; grid-template-columns: 14.5rem 3.5rem 1fr; gap: 0 1rem; padding: .5rem 0; border-bottom: 1px solid var(--ratlla); }
+.llista .any { display: block; padding-top: 1rem; font-weight: 800; }
+.llista .hora { font-weight: 700; font-variant-numeric: tabular-nums; }
+.llista .festiu { grid-column: 1 / -1; justify-self: start; margin-top: .25rem; }
+.setmana { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin: 0; }
+.setmana dt, legend { font-weight: 700; }
+.setmana dt::first-letter, legend::first-letter { text-transform: uppercase; }
+.setmana dd { margin: .2rem 0; }
+.columnes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 3rem; }
+fieldset { min-width: 0; margin: 0 0 .75rem; padding: .5rem .75rem .75rem; border: 1px solid var(--ratlla); }
+.fila { display: flex; gap: .5rem; margin-bottom: .5rem; }
+.fila input[type=text] { flex: 1; min-width: 0; }
+.camps { display: grid; gap: .75rem; }
+label { display: grid; gap: .2rem; font-weight: 600; }
+.casella { display: flex; gap: .5rem; align-items: center; margin: .75rem 0; font-weight: 400; }
+input, select, button { min-height: 2.6rem; padding: .35rem .6rem; border: 1px solid #7d7a6d; border-radius: 3px; background: var(--clar); color: inherit; font: inherit; }
+input[type=checkbox] { min-height: 0; width: 1.1rem; height: 1.1rem; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--tinta); }
+button:disabled { opacity: .5; cursor: default; }
+.principal { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.afegeix { min-height: 0; padding: .2rem 0; border: 0; background: none; color: var(--accent); }
+.accions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.resum { font-weight: 700; }
+.missatge:empty { display: none; }
+.missatge { padding: .6rem .8rem; background: #2a2924; }
+.missatge.error { background: #5c1a14; }
+.missatge.be { background: #1f4a22; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+dialog { width: min(28rem, calc(100vw - 2rem)); border: 2px solid var(--accent); padding: 1.5rem; background: var(--paper); color: inherit; }
+dialog h2 { margin-top: 0; }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+@media (max-width: 52rem) { .columnes { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 34rem) { .llista li { grid-template-columns: 1fr auto; } .llista .classe { grid-column: 1 / -1; } }
