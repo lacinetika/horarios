@@ -2,7 +2,7 @@ import locale
 import logging
 
 # Origin of the rotation: the first activity is the one AFTER this date. It is set two full
-# rotations before 2027-01-13 so that day falls on the third wednesday slot (20:00 Boxa).
+# rotations before 2027-01-13 so that day is the wednesday one (20:00 Boxa).
 START_DATE = "2026-07-28"
 # Start counting from this date
 # Using to hide the first activities if needed. (for example the next activity is on friday but
@@ -11,12 +11,12 @@ START_DATE = "2026-07-28"
 # Used on function
 COUNT_FROM = "2027-01-12"
 
-# Saturday (11:00 Jujitsu) is left out on purpose: no assemblies on saturdays
+# No assemblies on saturdays
 SCHEDULES = '''
 {
-    "monday": { "18:00": "💥Thai", "20:00": "🥊Boxa" },
-    "tuesday": { "18:00": "🥋Calistenia i Ninjutsu", "19:30": "💥Thai" },
-    "wednesday": { "17:00": "✊No Mixte", "18:30": "💥Thai", "20:00": "🥊Boxa" },
+    "monday": { "18:00": "💥Thai" },
+    "tuesday": { "18:00": "🥋Calistenia i Ninjutsu" },
+    "wednesday": { "20:00": "🥊Boxa" },
     "thursday": { "19:30": "💥Thai" },
     "friday": { "17:00": "✊No Mixte", "19:00": "🏋️‍♂️Entrenament Lliure" }
 }
