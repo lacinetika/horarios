@@ -3,7 +3,8 @@
 body { margin: 0; background: var(--paper); color: var(--tinta); font: 17px/1.5 system-ui, sans-serif; }
 header { display: flex; flex-wrap: wrap; gap: .25rem 2rem; align-items: center; justify-content: space-between; padding: .75rem 1.25rem; border-bottom: 3px solid var(--accent); }
 header a { color: var(--tinta); text-decoration: none; }
-header .marca { color: var(--accent); font-weight: 800; }
+header .marca { display: flex; align-items: center; gap: .9rem; color: var(--accent); font-size: 1.25rem; font-weight: 800; }
+.marca img { flex: none; }
 nav { display: flex; gap: 1.25rem; }
 nav a { padding: .35rem 0; border-bottom: 3px solid transparent; }
 nav a:hover, nav a[aria-current] { border-color: var(--accent); }
