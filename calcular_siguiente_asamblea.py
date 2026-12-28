@@ -4,6 +4,7 @@ from calendar import monthrange
 from typing import Callable
 
 import settings
+from utils.festius import get_festiu
 from utils.remove_emojis import remove_emojis
 from settings import START_DATE, SCHEDULES
 
@@ -24,15 +25,28 @@ class Activity:
         day = self.date.strftime('%A').lower()
         return f"{day} {self.date.strftime('%Y-%m-%d')} {self.time} {self.name}"
 
+    # Text to add if the activity is on a Barcelona holiday, empty if not
+    @property
+    def festiu_repr(self):
+        festiu = get_festiu(self.date)
+        return f" 🎉 FESTIU: {festiu}" if festiu else ""
+
+    @property
+    def text_repr(self):
+        day = self.date.strftime('%A').lower()
+        return f"{self.date.strftime('%d-%m-%Y')} {self.time} en horari de {self.name} - {day}{self.festiu_repr}"
+
     # Property of the activity representation to send on a telegram message
     @property
     def telegram_repr(self):
-        return f"{self.date.strftime('%A, *%d* de *%B* a las *%H:%M*')} en horari de  *{self.name}*"
+        return f"{self.date.strftime('%A, *%d* de *%B* a las *%H:%M*')} en horari de  *{self.name}*{self.festiu_repr}"
 
     # Send the activity text on a format to be written on the image
     @property
     def img_repr(self):
-        return f"{self.date.strftime('%d de %B a las %H:%M')}\nen horari de {remove_emojis(self.name)}"
+        festiu = get_festiu(self.date)
+        festiu_line = f"\nFESTIU: {festiu}" if festiu else ""
+        return f"{self.date.strftime('%d de %B a las %H:%M')}\nen horari de {remove_emojis(self.name)}{festiu_line}"
 
 
 
@@ -72,10 +86,10 @@ def _calculate_next_date(end_date: datetime,
 
     while True:
         # Calculate the next activity date
-        if current_date.weekday() == 4:  # Friday
-            current_date += timedelta(days=17)
-        else:
-            current_date += timedelta(weeks=2, days=1)
+        # Two weeks later, on the next weekday that has activities (skips days without schedule)
+        current_date += timedelta(weeks=2, days=1)
+        while current_date.strftime('%A').lower() not in schedule:
+            current_date += timedelta(days=1)
         day = current_date.strftime('%A').lower()
         if last_activity[day] is not None and len(schedule[day]) > 1:
             # get the times of the schedule from the dict object

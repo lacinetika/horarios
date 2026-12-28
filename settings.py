@@ -1,22 +1,24 @@
 import locale
 import logging
 
-# First activity date
-START_DATE = "2023-10-09"
+# Origin of the rotation: the first activity is the one AFTER this date. It is set two full
+# rotations before 2027-01-13 so that day falls on the third wednesday slot (20:00 Boxa).
+START_DATE = "2026-07-28"
 # Start counting from this date
 # Using to hide the first activities if needed. (for example the next activity is on friday but
 # is a festivity and you want to show the next activity on monday. So, start from here to hide the
 # friday activity
 # Used on function
-COUNT_FROM = "2024-04-05"
+COUNT_FROM = "2027-01-12"
 
+# Saturday (11:00 Jujitsu) is left out on purpose: no assemblies on saturdays
 SCHEDULES = '''
 {
-    "monday": { "18:00": "💥Thai" },
-    "tuesday": { "19:30": "💥Thai" },
-    "wednesday": { "20:30": "🥊Box" },
-    "thursday": { "18:00": "🥋Ninjutsu" },
-    "friday": { "17:30": "🏋️‍♂️Entrenament Lliure" }
+    "monday": { "18:00": "💥Thai", "20:00": "🥊Boxa" },
+    "tuesday": { "18:00": "🥋Calistenia i Ninjutsu", "19:30": "💥Thai" },
+    "wednesday": { "17:00": "✊No Mixte", "18:30": "💥Thai", "20:00": "🥊Boxa" },
+    "thursday": { "19:30": "💥Thai" },
+    "friday": { "17:00": "✊No Mixte", "19:00": "🏋️‍♂️Entrenament Lliure" }
 }
 '''
 
@@ -29,6 +31,10 @@ SCHEDULES = '''
 #     "friday": { "17:30": "🏋️‍♂️Entrenament Lliure" }
 # }
 # '''
+
+# Barcelona holidays (state, Catalonia and local ones), from the city council:
+# https://ajuntament.barcelona.cat/calendarifestius/
+FESTIUS_ICS_URL="https://ajuntament.barcelona.cat/calendarifestius/files/calendarifestius_ca.ics"
 
 BANNED_MESSAGE=["🤖","No tens permisos per fer això"]
 
